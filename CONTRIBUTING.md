@@ -10,7 +10,7 @@
 Run `npm test` for lint, typechecking, and tests.
 Run `npm run build` to compile `src/` into `dist/`, or `npm run clean` to remove the generated output.
 `npm pack` builds automatically before packaging; source files are included so declaration maps can resolve, while tests and development scripts are excluded.
-For packed integration checks against a local DOMStack checkout, run `npm run smoke:local -- /path/to/domstack`.
+For packed integration checks against a local domstack checkout, run `npm run smoke:local -- /path/to/domstack`.
 
 ## Releasing
 

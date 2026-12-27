@@ -1,6 +1,6 @@
 {
   "name": "@domstack/create-app",
-  "description": "Create a new DOMStack app",
+  "description": "Create a new domstack app",
   "version": "0.0.5",
   "author": "Bret Comnes <bcomnes@gmail.com> (https://bret.io)",
   "bugs": {
@@ -10,6 +10,7 @@
     "@domstack/static": "^12.1.0"
   },
   "devDependencies": {
+    "async-neocities": "^3.0.7",
     "@voxpelli/tsconfig": "^17.0.0",
     "@types/node": "^26.0.1",
     "eslint": "^10.15.0",

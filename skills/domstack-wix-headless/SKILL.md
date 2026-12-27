@@ -1,11 +1,11 @@
 ---
 name: domstack-wix-headless
-description: Prepare an existing DOMStack site for Wix hosting and optional business integrations, then stage a headless migration and handle production cutover, updates, or rollback.
+description: Prepare an existing domstack site for Wix hosting and optional business integrations, then stage a headless migration and handle production cutover, updates, or rollback.
 ---
 
-# DOMStack with Wix hosting
+# domstack with Wix hosting
 
-Preserve the site's DOMStack stack, design, and existing Wix business data.
+Preserve the site's domstack stack, design, and existing Wix business data.
 Use native bundling and asset handling with official npm SDKs only for features the site needs.
 Do not add a form, visitor authentication, business apps, or sample data simply because this skill describes them.
 
@@ -31,7 +31,7 @@ Do not add a form, visitor authentication, business apps, or sample data simply 
 
 - Adapt Wix's downloaded kit to the existing app; avoid replacement frameworks, vendored SDK/type trees, custom asset-copy steps, and template-only tooling.
 - Use the project's existing commands and checks without declaration generation.
-  Check the local Wix CLI's Node requirement separately from DOMStack's.
+  Check the local Wix CLI's Node requirement separately from domstack's.
 - Keep administrative credentials, CLI tokens, and private environment values out of Git, browser code, and public output.
   Export only the public settings required by the frontend.
 - Use the intended operator's account; do not silently change credentials or permissions to bypass an access error.

@@ -141,7 +141,7 @@ process.exit(result.status ?? 1)
     assert.ok(!existsSync(join(directory, `src/layouts/root.layout.${language === 'ts' ? 'js' : 'ts'}`)))
     if (css === 'tailwind') assert.equal(readFileSync(join(directory, 'src/globals/global.css'), 'utf8'), '@import "tailwindcss" source("../");\n')
     run(['run', 'build'], directory)
-    assert.match(readFileSync(join(directory, 'public/index.html'), 'utf8'), /Welcome to DOMStack/)
+    assert.match(readFileSync(join(directory, 'public/index.html'), 'utf8'), /Welcome to domstack/)
     if (framework !== 'none') {
       const html = readFileSync(join(directory, 'public/interactive/index.html'), 'utf8')
       assert.match(html, /counter-root/)

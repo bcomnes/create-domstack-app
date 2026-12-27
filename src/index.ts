@@ -46,10 +46,10 @@ public
 .DS_Store
 `,
   'src/page.md': `---
-title: Welcome to DOMStack
+title: Welcome to domstack
 ---
 
-# Welcome to DOMStack
+# Welcome to domstack
 
 Edit \`src/page.md\` to get started.
 `,
@@ -307,7 +307,7 @@ async function ejectDefaults (
       }
 
       const result = signal === null ? `code ${code}` : `signal ${signal}`
-      reject(new Error(`DOMStack eject exited with ${result}.`))
+      reject(new Error(`domstack eject exited with ${result}.`))
     })
   })
 }
@@ -316,7 +316,7 @@ function projectReadme (packageName: string, features: Features): string {
   const { language } = resolveTypeScript(features)
   return `# ${packageName}
 
-A static site built with [DOMStack](https://github.com/bcomnes/domstack).
+A static site built with [domstack](https://github.com/bcomnes/domstack).
 
 ## Development
 
@@ -331,7 +331,7 @@ npm test
 \`\`\`
 
 Runs ESLint, Node tests${language === 'ts' ? ', and TypeScript checks' : ''}.
-Add individual checks as \`test:*\` scripts to include them in \`npm test\`.${features.typescript === '@voxpelli/tsconfig' ? '\n\nTypeScript extends `@voxpelli/tsconfig/node26.json`, with DOMStack-specific browser, bundler, and no-emit settings in `tsconfig.json`.' : ''}
+Add individual checks as \`test:*\` scripts to include them in \`npm test\`.${features.typescript === '@voxpelli/tsconfig' ? '\n\nTypeScript extends `@voxpelli/tsconfig/node26.json`, with domstack-specific browser, bundler, and no-emit settings in `tsconfig.json`.' : ''}
 
 ## Production preview
 
@@ -348,9 +348,9 @@ npm run build
 \`\`\`
 
 The generated site is written to \`public/\`.
-With default setup, \`src/layouts/\` and \`src/globals/\` contain customizable DOMStack defaults.
+With default setup, \`src/layouts/\` and \`src/globals/\` contain customizable domstack defaults.
 If setup used \`--no-install\`, run \`npm install\`, \`npx domstack eject --language ${language} --framework ${features.framework} --css ${features.css} --yes\`, and \`npm install\` to eject them and install their dependencies.
 Eject checks existing integration settings before writing; run it before customizing the generated defaults.
-This setup requires a DOMStack release supporting \`domstack eject --language ts|js --framework none|preact|react --css mine|tailwind|none --yes\`.
+This setup requires a domstack release supporting \`domstack eject --language ts|js --framework none|preact|react --css mine|tailwind|none --yes\`.
 `
 }

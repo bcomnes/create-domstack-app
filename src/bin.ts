@@ -12,7 +12,7 @@ import {
   parseArguments,
 } from './index.ts'
 
-const usage = `Create a new DOMStack app.
+const usage = `Create a new domstack app.
 
 Usage:
   npm create @domstack/app@latest [directory] [options]
@@ -43,7 +43,7 @@ try {
     const features = await chooseFeatures(options)
     const { language } = resolveTypeScript(features)
     const packageManager = detectPackageManager()
-    console.log(`Creating a DOMStack app in ${options.targetDirectory}...`)
+    console.log(`Creating a domstack app in ${options.targetDirectory}...`)
 
     const result = await createApp({
       ...features,
@@ -60,7 +60,7 @@ try {
       console.log(`Run ${packageManager} install again to install the added dependencies.`)
     }
     console.log(`Run ${packageManagerRunCommand(packageManager)} to get started.`)
-    console.log('\nRead the DOMStack docs: https://domstack.net')
+    console.log('\nRead the domstack docs: https://domstack.net')
   }
 } catch (error) {
   const message = error instanceof Error ? error.message : String(error)

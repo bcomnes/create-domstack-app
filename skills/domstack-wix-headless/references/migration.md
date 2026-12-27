@@ -42,10 +42,10 @@ Never substitute parent IDs or an unrelated new project to bypass preview denial
 
 Read the supplied prompt, configuration download, and current guide at [wix.com/headless/skill.md](https://wix.com/headless/skill.md).
 Inspect archives in a temporary directory before merging files or executing scripts.
-Extract deployment configuration and applicable migration requirements; keep the existing DOMStack app rather than adopting bundled starter code or framework tooling.
+Extract deployment configuration and applicable migration requirements; keep the existing domstack app rather than adopting bundled starter code or framework tooling.
 
 The original **parent** site holds business data; the temporary **child** receives preview deployments.
-Use the downloaded child IDs and DOMStack's actual static output directory:
+Use the downloaded child IDs and domstack's actual static output directory:
 
 ```json
 {
@@ -69,7 +69,7 @@ The static output setting affects CLI project detection; omitting it can select 
 Run `wix env pull` when migration environment values are needed.
 Relevant settings include `EDITOR_MIGRATION_STATUS`, parent/child site IDs, child app ID, and `WIX_CLIENT_ID`.
 Use the original site's visitor client for business APIs, not the child's app ID.
-Environment pull does not load values into DOMStack automatically: deliberately read the needed public values at build time or configure them in source.
+Environment pull does not load values into domstack automatically: deliberately read the needed public values at build time or configure them in source.
 Do not expose the entire environment to browser variables.
 
 ## Deploy and review the preview
@@ -100,7 +100,7 @@ Change DNS or plans only when required for the requested operation, using Wix's 
 Client approval and technical execution are separate: a permitted collaborator may execute finalization after production replacement is authorized.
 
 1. Review the preview, required checks, and Wix's Switch Back route.
-2. Run a fresh DOMStack build and applicable checks; confirm the output, CLI identity, and migration's parent/child IDs.
+2. Run a fresh domstack build and applicable checks; confirm the output, CLI identity, and migration's parent/child IDs.
 3. Save the preview configuration outside public output and follow the dashboard's **Complete Migration** step.
 4. Run the local command, such as `npm run wix -- finalize-migration`.
 5. Verify the resulting config, live domain, HTTPS redirects, assets, and integrations, including applicable form receipt and data-access checks.
@@ -121,7 +121,7 @@ When rollback is requested, use the original site's **Settings → Headless Sett
 The Editor site is retained by migration, but the current operator's ability to switch back must be checked.
 
 After Switch Back, mark the completed migration's config as stale in the project checkpoint and do not deploy with it merely because it still targets the parent.
-Retain the DOMStack source, initiate a new migration when returning to headless is requested, and obtain fresh preview configuration.
+Retain the domstack source, initiate a new migration when returning to headless is requested, and obtain fresh preview configuration.
 Verify current business client/form settings independently of those new hosting IDs.
 
 ## Official references

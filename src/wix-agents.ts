@@ -2,13 +2,13 @@ import { readFileSync } from 'node:fs'
 
 export const wixAgentNotes = `# Wix compatibility notes
 
-This project uses DOMStack to build a static frontend for Wix hosting.
+This project uses domstack to build a static frontend for Wix hosting.
 Check the installed CLI and SDK versions and current Wix documentation when changing integrations or deployment settings.
 For preparation, preview integration, production cutover, and rollback, use [the project migration skill](.agents/skills/domstack-wix-headless/SKILL.md).
 
-1. **Use the DOMStack build.**
-   Build pages, styles, scripts, and assets through DOMStack.
-   Import packages through npm and use DOMStack's bundling and asset handling.
+1. **Use the domstack build.**
+   Build pages, styles, scripts, and assets through domstack.
+   Import packages through npm and use domstack's bundling and asset handling.
 2. **Use the local Wix CLI.**
    Follow the Node.js requirement in \`package.json\` and check compatibility when updating the CLI.
    Use documentation for Wix Headless with a custom frontend.
@@ -22,7 +22,7 @@ For preparation, preview integration, production cutover, and rollback, use [the
    These IDs are public identifiers, not deployment credentials.
 5. **Keep URLs portable.**
    Use relative or root-relative URLs for navigation and assets.
-   Configure the production origin in DOMStack global variables for canonical URLs and social metadata.
+   Configure the production origin in domstack global variables for canonical URLs and social metadata.
    When replacing an existing frontend, preserve required routes and arrange redirects for changed URLs.
 6. **Verify favicon delivery.**
    Check that the deployed icon URL returns the intended file and content type.
@@ -52,8 +52,8 @@ For preparation, preview integration, production cutover, and rollback, use [the
     Add only the business features the project needs.
 11. **Consider build-time form schema reads.**
     Preserve the form's authored markup and map its inputs to the correct Wix field keys.
-    When the schema can be read at build time, use a DOMStack global-variable provider and keep visitor authentication and submission in the browser.
-    Export actual values through the provider's \`browser\` export; DOMStack handles serialization.
+    When the schema can be read at build time, use a domstack global-variable provider and keep visitor authentication and submission in the browser.
+    Export actual values through the provider's \`browser\` export; domstack handles serialization.
     Check emitted bundle sizes to ensure build-only SDK code is excluded from browser output.
     Rebuild after changes to any form schema or settings read during the build.
 12. **Separate migration hosting from business identity.**
@@ -80,7 +80,7 @@ For preparation, preview integration, production cutover, and rollback, use [the
     Verify the current account, target, and live frontend before publishing, including when changing operators.
     Wix's Switch Back control restores the retained Editor frontend; verify the live domain afterward.
     After switching back, do not deploy with the completed migration's configuration merely because it still targets the original site.
-    Returning to headless requires a fresh migration and fresh preview configuration; retain the DOMStack source.
+    Returning to headless requires a fresh migration and fresh preview configuration; retain the domstack source.
 16. **Keep interface copy accurate.**
     Remove outdated demo or preview notices when features become available in production.
     Keep disabled and unconfigured states accurate while setup is incomplete.

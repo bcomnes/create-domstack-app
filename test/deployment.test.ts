@@ -46,6 +46,7 @@ for (const language of languages) {
       const readme = readFileSync(join(directory, 'README.md'), 'utf8')
       const manifest = JSON.parse(readFileSync(join(directory, 'package.json'), 'utf8'))
       assert.equal(manifest.devDependencies['@wix/cli'], deploy === 'wix' ? dependencyVersion('@wix/cli') : undefined)
+      assert.equal(manifest.devDependencies['async-neocities'], deploy === 'neocities' ? dependencyVersion('async-neocities') : undefined)
       assert.equal(manifest.devDependencies.wrangler, deploy === 'cloudflare' ? dependencyVersion('wrangler') : undefined)
       assert.equal(manifest.devDependencies.vercel, deploy === 'vercel' ? dependencyVersion('vercel') : undefined)
       assert.equal(manifest.devDependencies['netlify-cli'], deploy === 'netlify' ? dependencyVersion('netlify-cli') : undefined)
@@ -76,6 +77,7 @@ for (const language of languages) {
         if (!['cloudflare', 'vercel', 'netlify'].includes(deploy)) assert.match(workflow, /run: npm run build/)
         assert.match(workflow, /cancel-in-progress: false/)
         if (deploy === 'github-pages') {
+          assert.equal(manifest.scripts.deploy, 'gh workflow run github-pages.yml')
           assert.match(workflow, /pages: write/)
           assert.match(workflow, /id-token: write/)
           assert.match(workflow, /DOMSTACK_BASE_PATH: \$\{\{ steps.pages.outputs.base_path }}/)
@@ -154,6 +156,7 @@ for (const language of languages) {
           assert.match(readme, /"outputDirectory": "\.\/public"/)
           assert.match(readme, /current migration download/)
         } else {
+          assert.equal(manifest.scripts.deploy, 'npm run build && async-neocities --src public')
           assert.match(workflow, /uses: bcomnes\/deploy-to-neocities@v3/)
           assert.match(workflow, /api_key: \$\{\{ secrets.NEOCITIES_API_TOKEN }}/)
           assert.match(workflow, /dist_dir: public/)

@@ -35,7 +35,7 @@ This is a stage-specific verification step, not a requirement to add a release g
 
 Prefer build-time reads when form changes can wait for a rebuild.
 If live schema changes are required, measure browser bundle cost before choosing runtime fetching.
-For example, a DOMStack `src/global.vars.ts` provider can keep an unconfigured build working:
+For example, a domstack `src/global.vars.ts` provider can keep an unconfigured build working:
 
 ```ts
 import { createClient, OAuthStrategy } from '@wix/sdk'
@@ -62,7 +62,7 @@ export const browser = async () => {
 ```
 
 Merge this into existing global variables rather than replacing them.
-The provider runs in Node during the build; return actual values because DOMStack serializes the `browser` export.
+The provider runs in Node during the build; return actual values because domstack serializes the `browser` export.
 Do not double-serialize with `JSON.stringify` or import the provider into browser code.
 Once configured, surface schema-fetch failures as build errors rather than silently producing a disabled production form.
 Rebuild after changes to any schema or settings fetched during the build.

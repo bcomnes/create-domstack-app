@@ -3,7 +3,7 @@
 [![npm version](https://img.shields.io/npm/v/@domstack/create-app.svg)](https://www.npmjs.com/package/@domstack/create-app)
 [![Actions Status](https://github.com/bcomnes/create-domstack-app/workflows/tests/badge.svg)](https://github.com/bcomnes/create-domstack-app/actions)
 
-Create a new [DOMStack](https://domstack.net) site with TypeScript or JavaScript, optional JSX, mine.css or Tailwind CSS, and a deployment workflow for your host.
+Create a new [domstack](https://domstack.net) site with TypeScript or JavaScript, optional JSX, mine.css or Tailwind CSS, and a deployment workflow for your host.
 
 ## Get started
 
@@ -51,13 +51,13 @@ An existing directory must be empty.
 ### TypeScript setup
 
 Choose `--typescript none` for JavaScript without a generated `tsconfig.json` or TypeScript checks.
-Choose `--typescript vanilla` for the standalone DOMStack TypeScript configuration, with no shared-config dependency.
-Choose `--typescript @voxpelli/tsconfig` to extend `@voxpelli/tsconfig/node26.json` and inherit its additional strict checks, while retaining DOMStack's browser types, bundler resolution, JSX settings, and no-emit workflow.
+Choose `--typescript vanilla` for the standalone domstack TypeScript configuration, with no shared-config dependency.
+Choose `--typescript @voxpelli/tsconfig` to extend `@voxpelli/tsconfig/node26.json` and inherit its additional strict checks, while retaining domstack's browser types, bundler resolution, JSX settings, and no-emit workflow.
 
 ## Working on your site
 
 Your pages live in `src/`.
-The starter includes a home page, styles, and DOMStack's default layout and client script, copied into your project so you can edit them.
+The starter includes a home page, styles, and domstack's default layout and client script, copied into your project so you can edit them.
 Choosing Preact or React also adds an example at `/interactive/`.
 
 ```sh
@@ -71,7 +71,7 @@ Tests run through `npm-run-all2` using the `test:*` scripts: ESLint, Node's test
 Add your tests using Node's usual `*.test.js` or `*.test.ts` filenames.
 You can run a check on its own with `npm run test:eslint`, `npm run test:node`, or `npm run test:typecheck` (TypeScript only).
 
-See the [DOMStack docs](https://domstack.net) for pages, layouts, assets, and configuration.
+See the [domstack docs](https://domstack.net) for pages, layouts, assets, and configuration.
 
 ## Deployment
 
@@ -90,8 +90,8 @@ Creating a starter doesn't publish anything.
 | Vercel | Run `npm run vercel:login`, then `npm run vercel -- link`. |
 | Netlify | Create a site, run `npm run netlify:login`, then `npm run netlify -- link`. |
 
-Wix, Cloudflare, Vercel, and Netlify starters include `npm run deploy` for local deployment after setup.
-GitHub Pages and Neocities deploy through GitHub Actions.
+Every deployment starter includes `npm run deploy` for local deployment after setup.
+GitHub Pages uses the GitHub CLI to start the generated Actions workflow; Neocities uses its local CLI to upload the built site.
 
 ### GitHub Actions
 
@@ -141,7 +141,7 @@ The creator already writes the shared integration settings and dependencies, inc
 Eject adds the default layout and client script and accepts identical integration settings; run it before customizing the generated defaults.
 No stylesheet restoration is needed for Tailwind.
 Normal setup handles eject for you.
-This requires a DOMStack release providing the shared feature helper and the `domstack eject` feature flags.
+This requires a domstack release providing the shared feature helper and the `domstack eject` feature flags.
 
 ## Wix migration skill
 

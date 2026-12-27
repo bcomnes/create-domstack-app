@@ -30,6 +30,9 @@ For reproducible installs, commit a \`package-lock.json\` and change the install
 
   if (deploy === 'github-pages') {
     return {
+      scripts: {
+        deploy: 'gh workflow run github-pages.yml',
+      },
       files: {
         [`src/globals/global.vars.${language}`]: `export default {
   basePath: (process.env['DOMSTACK_BASE_PATH'] ?? '').replace(/\\/+$/, ''),
@@ -77,10 +80,11 @@ In the repository's Settings → Pages, select **GitHub Actions** as the build a
 Commit and push this project, including \`.github/workflows/github-pages.yml\`.
 ${workflowNotes}
 The workflow uses \`actions/configure-pages\` to obtain the site's base path, including repository subpaths and custom-domain configuration, rather than guessing from the repository name.
-It passes that value as \`DOMSTACK_BASE_PATH\` to \`src/globals/global.vars.${language}\`, which exposes DOMStack's \`basePath\` variable without a trailing slash.
+It passes that value as \`DOMSTACK_BASE_PATH\` to \`src/globals/global.vars.${language}\`, which exposes domstack's \`basePath\` variable without a trailing slash.
 The ejected root layout prefixes root-relative script and stylesheet URLs with \`basePath\`.
 Local builds default to an empty base path.
-DOMStack does not automatically rewrite links or image URLs in page content; use relative URLs or incorporate \`vars.basePath\` in rendered content where needed.
+domstack does not automatically rewrite links or image URLs in page content; use relative URLs or incorporate \`vars.basePath\` in rendered content where needed.
+Run \`npm run deploy\` to start the GitHub Actions deployment locally; install and authenticate the GitHub CLI first.
 For a custom domain, configure it in Settings → Pages before deploying.
 `,
     }
@@ -148,7 +152,7 @@ Keep tokens, \`.netlify/\`, and \`.env*\` out of Git and public output.
 Commit \`netlify.toml\` and \`.github/workflows/netlify.yml\` once the site and secrets are ready.
 ${workflowNotes}
 The workflow invokes \`npm run deploy\`, letting Netlify CLI read the build command and publish directory from \`netlify.toml\`.
-No SPA catch-all or server runtime is added; DOMStack's generated pages are served as static files.
+No SPA catch-all or server runtime is added; domstack's generated pages are served as static files.
 If the repository also uses Netlify's native Git deployment, choose one deployment mechanism to avoid duplicate production deployments.
 See [Netlify CLI setup](https://docs.netlify.com/api-and-cli-guides/cli-guides/get-started-with-cli/) and [deploy command](https://cli.netlify.com/commands/deploy/).
 `,
@@ -220,7 +224,7 @@ Get the organization/account and project identifiers from \`.vercel/project.json
 Keep the token, local \`.vercel/\` state, and \`.env*\` out of Git and public output.
 Commit \`vercel.json\` and \`.github/workflows/vercel.yml\` once the project and secrets are ready.
 ${workflowNotes}
-The workflow pulls production project settings, runs \`vercel build --prod\` to invoke DOMStack once, then publishes the generated \`.vercel/output\` with \`--prebuilt\`.
+The workflow pulls production project settings, runs \`vercel build --prod\` to invoke domstack once, then publishes the generated \`.vercel/output\` with \`--prebuilt\`.
 Do not add a separate \`npm run build\` step to that workflow or replace the prebuilt upload with a second remote build.
 If the same repository is connected to Vercel's native Git integration, choose one deployment mechanism to avoid duplicate production deployments.
 See [Vercel GitHub Actions](https://vercel.com/kb/guide/how-can-i-use-github-actions-with-vercel) and [project configuration](https://vercel.com/docs/project-configuration/vercel-json).
@@ -294,7 +298,7 @@ For GitHub Actions, add repository Actions secrets \`CLOUDFLARE_API_TOKEN\` and 
 Use a token with Workers Scripts edit permission for the intended account; the account ID identifies that account and is not itself a credential.
 Commit \`wrangler.jsonc\` and \`.github/workflows/cloudflare.yml\` once the name and credentials are configured.
 ${workflowNotes}
-The workflow runs the local Wrangler through \`npm run deploy\`; its build hook runs DOMStack, so a separate CI build step is unnecessary.
+The workflow runs the local Wrangler through \`npm run deploy\`; its build hook runs domstack, so a separate CI build step is unnecessary.
 Keep tokens, \`.env*\`, \`.dev.vars*\`, and \`.wrangler/\` out of Git and public output.
 Custom domains can be configured later through Cloudflare Workers settings; no domain or zone is required for the generated \`workers.dev\` deployment.
 See [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/) and [GitHub Actions deployment](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/).
@@ -349,7 +353,7 @@ ${buildSteps}      - run: npm run build
       readme: `
 ## Wix deployment
 
-Wix hosts the generated static files; this project keeps its DOMStack build and does not use Astro.
+Wix hosts the generated static files; this project keeps its domstack build and does not use Astro.
 Node.js 24.22.1 or newer is required by the Wix CLI.
 Scaffolding adds the local CLI and deployment workflow, but does not create a Wix project, log in, or deploy anything.
 \`AGENTS.md\` enumerates Wix compatibility notes for future changes, including favicon routing, Safari video delivery, credentials, and optional SDK integration.
@@ -370,16 +374,16 @@ Preserve the supplied \`appId\` and \`siteId\`, and set \`site.outputDirectory\`
 Commit the completed \`wix.config.json\`; its project identifiers are not credentials.
 The starter deliberately leaves that file absent until Wix supplies the real deployment target.
 Run \`npm run deploy\` for a local build and release after setup.
-The CLI's \`release\` command uploads existing output and does not run DOMStack for you.
+The CLI's \`release\` command uploads existing output and does not run domstack for you.
 During migration, releases target the preview until Wix's completion flow switches the project to production.
 
 ### Migrate an existing Wix site
 
-This project includes [DOMStack Wix Headless](.agents/skills/domstack-wix-headless/SKILL.md), a project-local skill for preparing the frontend and completing the migration.
+This project includes [domstack Wix Headless](.agents/skills/domstack-wix-headless/SKILL.md), a project-local skill for preparing the frontend and completing the migration.
 In your coding agent, ask:
 
 \`\`\`text
-Use $domstack-wix-headless to prepare this DOMStack site for Wix.
+Use $domstack-wix-headless to prepare this domstack site for Wix.
 Complete preparation only; do not start migration or deploy yet.
 \`\`\`
 
@@ -408,6 +412,10 @@ See [deploy your own frontend](https://dev.wix.com/docs/go-headless/wix-managed-
   }
 
   return {
+    scripts: {
+      deploy: 'npm run build && async-neocities --src public',
+    },
+    devDependencies: { 'async-neocities': dependencyVersion('async-neocities') },
     files: {
       '.github/workflows/neocities.yml': `name: Deploy to Neocities
 
@@ -446,7 +454,8 @@ Commit and push this project, including \`.github/workflows/neocities.yml\`.
 ${workflowNotes}
 The workflow builds \`public/\` and uploads it with [bcomnes/deploy-to-neocities@v3](https://github.com/bcomnes/deploy-to-neocities).
 This action uses [async-neocities](https://github.com/bcomnes/async-neocities), which is the underlying npm API client and interactive CLI, not the action name.
-No extra npm deployment dependency is required for the generated workflow.
+The workflow action does not need the local CLI dependency to deploy.
+Run \`npm run deploy\` to build and upload locally; the CLI will prompt you to configure the site and API key on first use.
 Only new or changed files are uploaded; \`cleanup: false\` preserves remote files absent from the build.
 Enable cleanup only if you intend to delete those remote files.
 Set \`neocities_supporter: true\` only for a paid Supporter account when you want to upload otherwise unsupported file types.

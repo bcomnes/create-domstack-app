@@ -15,9 +15,9 @@ function run (...args: string[]): string {
   ], { encoding: 'utf8', timeout: 10000 }))
 }
 
-test('help starts with the shared DOMStack banner', () => {
+test('help starts with the shared domstack banner', () => {
   const help = run('--help')
-  assert.ok(help.startsWith(`${domstackBanner}\n\nCreate a new DOMStack app.`))
+  assert.ok(help.startsWith(`${domstackBanner}\n\nCreate a new domstack app.`))
   assert.equal(help.split(domstackBanner).length, 2)
   assert.match(help, /Usage:/)
   assert.match(help, /--css mine\|tailwind\|none/)

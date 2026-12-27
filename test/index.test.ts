@@ -24,7 +24,7 @@ function temporaryDirectory (): string {
   return mkdtempSync(join(tmpdir(), 'create-domstack-app-'))
 }
 
-test('creates a DOMStack project without installing dependencies', async (t) => {
+test('creates a domstack project without installing dependencies', async (t) => {
   const parentDirectory = temporaryDirectory()
   t.after(() => rmSync(parentDirectory, { recursive: true, force: true }))
 
@@ -53,7 +53,7 @@ test('creates a DOMStack project without installing dependencies', async (t) => 
   assert.equal(packageJson.scripts['production-preview'], undefined)
   assert.match(
     readFileSync(join(targetDirectory, 'src/page.md'), 'utf8'),
-    /Welcome to DOMStack/
+    /Welcome to domstack/
   )
   assert.match(
     readFileSync(join(targetDirectory, 'README.md'), 'utf8'),
