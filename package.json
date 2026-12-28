@@ -10,7 +10,7 @@
     "@domstack/static": "^12.1.0"
   },
   "devDependencies": {
-    "async-neocities": "^3.0.7",
+    "async-neocities": "^5.0.1",
     "@voxpelli/tsconfig": "^17.0.0",
     "@types/node": "^26.0.1",
     "eslint": "^10.15.0",
